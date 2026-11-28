@@ -32,5 +32,5 @@ Aplikasi menggunakan Google Identity Services token model di browser. Token akse
 - Supabase belum dipakai oleh versi awal ini; tidak diperlukan untuk upload langsung dari browser.
 - Penjadwalan memakai zona waktu lokal komputer (atur komputer ke WIB jika ingin jadwal WIB).
 - Thumbnail khusus Shorts mungkin tidak selalu dapat ditetapkan melalui API untuk semua akun/format. Jika gagal, video tetap terunggah dan thumbnail bisa diatur di YouTube Studio.
-- Project OAuth/API yang belum lolos audit YouTube dapat memiliki pembatasan publikasi. Periksa kebijakan dan status project di Google Cloud sebelum digunakan untuk produksi.
+- Dokumentasi YouTube per 2 November 2026 menyatakan upload dari project API yang belum diverifikasi tidak lagi otomatis dibatasi ke Private. Tetap periksa kuota dan status project Google Cloud.
 - Periksa semua metadata dan jadwal sebelum menekan tombol upload.
