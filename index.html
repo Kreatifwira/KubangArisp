@@ -81,7 +81,7 @@ tokenClient=google.accounts.oauth2.initTokenClient({client_id:cid,scope:'https:/
 tokenClient.requestAccessToken({prompt:'consent'})}
 $('connectBtn').onclick=initOAuth;
 async function uploadOne(it){if(!token)throw Error('Hubungkan akun YouTube terlebih dahulu');if(!it.title.trim())throw Error('Judul wajib diisi');const mode=$('privacy').value;let status={privacyStatus:mode==='schedule'?'private':mode};if(mode==='schedule'){if(!it.schedule)throw Error('Jadwal tayang belum diisi');const dt=new Date(it.schedule);if(Number.isNaN(dt.getTime())||dt.getTime()<=Date.now())throw Error('Jadwal harus berada di masa depan');status.publishAt=dt.toISOString()}
-const metadata={snippet:{title:it.title,description:it.description||'',categoryId:$('category').value,defaultLanguage:$('language').value},status};
+const metadata={snippet:{title:it.title,description:[it.description||'',it.hashtags||''].filter(Boolean).join('\\n\\n'),categoryId:$('category').value,defaultLanguage:$('language').value},status};
 const init=await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Length':String(it.file.size),'X-Upload-Content-Type':it.file.type||'video/mp4'},body:JSON.stringify(metadata)});
 if(!init.ok)throw Error('Gagal memulai upload ('+init.status+'): '+(await init.text()).slice(0,300));
 const url=init.headers.get('Location');if(!url)throw Error('YouTube tidak mengembalikan alamat upload.');
